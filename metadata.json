@@ -1,0 +1,6 @@
+{
+  "name": "StegoVault",
+  "description": "Hide encrypted secret messages and documents inside PNG images using AES-256-GCM encryption and browser-side LSB steganography.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
