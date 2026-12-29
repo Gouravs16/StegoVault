@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Avenir Next", "Segoe UI", "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+  --color-vault-bg: #080c12;
+  --color-vault-surface: #0e141d;
+  --color-vault-surface-elevated: #141c28;
+  --color-vault-border: #1e2a3a;
+  --color-vault-border-hover: #2c3e55;
+  --color-vault-cyan: #00e5ff;
+  --color-vault-cyan-soft: #67f0ff;
+  --color-vault-violet: #8b5cf6;
+  --color-vault-text: #e6edf6;
+  --color-vault-muted: #8b9bb0;
+  --color-vault-dim: #5d6f85;
+  --color-vault-success: #10b981;
+  --color-vault-danger: #f43f5e;
+  --color-vault-warn: #f59e0b;
+}
+
+@layer base {
+  html {
+    background-color: #080c12;
+    color: #e6edf6;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: #080c12;
+    background-image:
+      radial-gradient(ellipse 65% 45% at 15% -5%, rgba(139, 92, 246, 0.11), transparent 60%),
+      radial-gradient(ellipse 55% 40% at 90% 5%, rgba(0, 229, 255, 0.08), transparent 60%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle architectural dot grid overlay */
+.vault-grid-bg {
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Smooth panel entry */
+@keyframes vaultFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-vault-in {
+  animation: vaultFadeUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-vault-in {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

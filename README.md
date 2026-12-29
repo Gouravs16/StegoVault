@@ -101,7 +101,7 @@ StegoVault is a privacy-first, browser-side image steganography web application 
 ## Getting Started
 
 ### Prerequisites
-- Node.js 18+ (or Bun)
+- Node.js 20.19+ or 22.12+ (or Bun)
 
 ### Install Dependencies
 ```bash
@@ -120,6 +120,15 @@ npm run lint     # Runs tsc --noEmit
 npm run build    # Builds production bundle into dist/
 npm run preview  # Previews the built app locally
 ```
+
+### Publish with GitHub Pages
+The GitHub Actions workflow in `.github/workflows/deploy.yml` builds and deploys the site whenever changes are pushed to `main`.
+
+1. Push this project to a GitHub repository.
+2. In the repository, open **Settings → Pages** and set the source to **GitHub Actions**.
+3. Push to `main` or manually run **Deploy to GitHub Pages** from the **Actions** tab.
+
+The workflow configures Vite for the repository's Pages URL automatically.
 
 ---
 
